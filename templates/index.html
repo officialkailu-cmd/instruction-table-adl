@@ -16,7 +16,7 @@
       color: #1e293b;
     }
     .container {
-      max-width: 1100px;
+      max-width: 1150px;
       margin: 0 auto;
     }
     h1 {
@@ -86,12 +86,19 @@
       margin-bottom: 6px;
       color: #334155;
     }
-    .field-group input[type="text"] {
+    .field-group input[type="text"],
+    .field-group textarea {
       width: 100%;
       padding: 8px 10px;
       border: 1px solid #cbd5e1;
       border-radius: 6px;
       font-size: 14px;
+      font-family: inherit;
+    }
+    .field-group textarea {
+      min-height: 110px;
+      resize: vertical;
+      line-height: 1.4;
     }
     .presets {
       display: flex;
@@ -147,7 +154,7 @@
       background: #ffffff;
       padding: 20px;
       border-radius: 8px;
-      min-height: 360px;
+      min-height: 400px;
     }
     .status-msg {
       margin-top: 10px;
@@ -192,6 +199,11 @@
         </div>
 
         <h2 style="margin-top: 22px;">2. Table Details</h2>
+
+        <div class="field-group">
+          <label>Instruction</label>
+          <textarea id="instructionText" placeholder="Paste or type client instructions here..." oninput="updatePreview()"></textarea>
+        </div>
 
         <div class="field-group">
           <label>File to Work</label>
@@ -255,6 +267,11 @@
         .replace(/>/g, "&gt;");
     }
 
+    function formatMultiline(text) {
+      const escaped = escapeHtml(text.trim());
+      return escaped ? escaped.replace(/\n/g, "<br>") : "&nbsp;";
+    }
+
     function updatePreview() {
       const stdChecked = document.getElementById("chkStandard").checked;
       const stdSlides = document.getElementById("slidesStandard").value;
@@ -264,6 +281,9 @@
 
       const newChecked = document.getElementById("chkNewSlide").checked;
       const newSlides = document.getElementById("slidesNewSlide").value;
+
+      const instructionRaw = document.getElementById("instructionText").value;
+      const instructionHtml = formatMultiline(instructionRaw);
 
       const fileToWork = escapeHtml(document.getElementById("fileToWork").value.trim());
       const supportingRaw = document.getElementById("supportingFile").value.trim();
@@ -285,7 +305,7 @@
         <table style="border-collapse: collapse; width: 100%; margin-top: 10px; font-family: Calibri, Arial, sans-serif; font-size: 11pt;">
           <tr>
             <td style="${leftCellStyle}">Instruction</td>
-            <td style="${rightCellStyle}">&nbsp;</td>
+            <td style="${rightCellStyle}">${instructionHtml}</td>
           </tr>
           <tr>
             <td style="${leftCellStyle}">File to Work</td>
@@ -368,6 +388,7 @@
       document.getElementById("slidesVisual").value = "";
       document.getElementById("chkNewSlide").checked = false;
       document.getElementById("slidesNewSlide").value = "";
+      document.getElementById("instructionText").value = "";
       document.getElementById("fileToWork").value = "";
       document.getElementById("supportingFile").value = "";
       document.getElementById("templateSize").value = "";
