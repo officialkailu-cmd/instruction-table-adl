@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Instruction Table ADL</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Calibri, Arial, sans-serif;
+    }
+    body {
+      background-color: #f4f7fb;
+      margin: 0;
+      padding: 24px;
+      color: #1e293b;
+    }
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    h1 {
+      font-size: 22px;
+      margin-bottom: 20px;
+      color: #0f172a;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+    @media (max-width: 850px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+    .card {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 20px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+    }
+    .card h2 {
+      font-size: 16px;
+      margin-top: 0;
+      margin-bottom: 16px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #e2e8f0;
+      color: #334155;
+    }
+    .service-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 12px;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      margin-bottom: 10px;
+      background: #f8fafc;
+    }
+    .service-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 600;
+      font-size: 14px;
+    }
+    .service-left input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      cursor: pointer;
+    }
+    .slide-input {
+      width: 110px;
+      padding: 6px 8px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      font-size: 13px;
+    }
+    .field-group {
+      margin-bottom: 14px;
+    }
+    .field-group label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: #334155;
+    }
+    .field-group input[type="text"] {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      font-size: 14px;
+    }
+    .presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+    .preset-btn {
+      background: #eff6ff;
+      color: #1d4ed8;
+      border: 1px solid #bfdbfe;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      cursor: pointer;
+      font-weight: 500;
+    }
+    .preset-btn:hover {
+      background: #dbeafe;
+    }
+    .actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 16px;
+    }
+    .btn-copy {
+      background: #2563eb;
+      color: #ffffff;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-copy:hover {
+      background: #1d4ed8;
+    }
+    .btn-reset {
+      background: #ffffff;
+      color: #475569;
+      border: 1px solid #cbd5e1;
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .btn-reset:hover {
+      background: #f1f5f9;
+    }
+    .preview-box {
+      border: 1px dashed #94a3b8;
+      background: #ffffff;
+      padding: 20px;
+      border-radius: 8px;
+      min-height: 360px;
+    }
+    .status-msg {
+      margin-top: 10px;
+      font-size: 13px;
+      color: #16a34a;
+      font-weight: 600;
+      min-height: 20px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Instruction Table ADL</h1>
+
+    <div class="grid">
+      <!-- Left: Input Controls -->
+      <div class="card">
+        <h2>1. Service Scope (Header)</h2>
+
+        <div class="service-row">
+          <label class="service-left">
+            <input type="checkbox" id="chkStandard" onchange="updatePreview()" />
+            Standard Formatting
+          </label>
+          <input type="text" id="slidesStandard" class="slide-input" placeholder="Slides (opt)" oninput="updatePreview()" />
+        </div>
+
+        <div class="service-row">
+          <label class="service-left">
+            <input type="checkbox" id="chkVisual" onchange="updatePreview()" />
+            Visual Enhancement
+          </label>
+          <input type="text" id="slidesVisual" class="slide-input" placeholder="Slides (opt)" oninput="updatePreview()" />
+        </div>
+
+        <div class="service-row">
+          <label class="service-left">
+            <input type="checkbox" id="chkNewSlide" onchange="updatePreview()" />
+            New Slide Creation
+          </label>
+          <input type="text" id="slidesNewSlide" class="slide-input" placeholder="Slides (opt)" oninput="updatePreview()" />
+        </div>
+
+        <h2 style="margin-top: 22px;">2. Table Details</h2>
+
+        <div class="field-group">
+          <label>File to Work</label>
+          <input type="text" id="fileToWork" placeholder="Enter working file name..." oninput="updatePreview()" />
+        </div>
+
+        <div class="field-group">
+          <label>Supporting File</label>
+          <input type="text" id="supportingFile" placeholder="Leave empty or type NA / file name..." oninput="updatePreview()" />
+        </div>
+
+        <div class="field-group">
+          <label>Template Size</label>
+          <div class="presets">
+            <button type="button" class="preset-btn" onclick="setTemplateSize('Wide Screen')">Wide Screen</button>
+            <button type="button" class="preset-btn" onclick="setTemplateSize('Portrait')">Portrait</button>
+            <button type="button" class="preset-btn" onclick="setTemplateSize('Custom')">Custom</button>
+          </div>
+          <input type="text" id="templateSize" placeholder="Wide Screen / Portrait / Custom..." oninput="updatePreview()" />
+        </div>
+
+        <div class="field-group">
+          <label>Output Type</label>
+          <div class="presets">
+            <button type="button" class="preset-btn" onclick="addOutputType('PPT Output')">PPT Output</button>
+            <button type="button" class="preset-btn" onclick="addOutputType('Word Output')">Word Output</button>
+            <button type="button" class="preset-btn" onclick="addOutputType('PDF')">PDF</button>
+            <button type="button" class="preset-btn" onclick="addOutputType('AI (.ai)')">AI (.ai)</button>
+            <button type="button" class="preset-btn" onclick="addOutputType('InDesign')">InDesign</button>
+          </div>
+          <input type="text" id="outputType" placeholder="e.g., PPT Output" oninput="updatePreview()" />
+        </div>
+
+        <div class="actions">
+          <button type="button" class="btn-copy" onclick="copyOutput()">Copy Header & Table</button>
+          <button type="button" class="btn-reset" onclick="resetForm()">Reset</button>
+        </div>
+        <div id="statusMsg" class="status-msg"></div>
+      </div>
+
+      <!-- Right: Live Preview -->
+      <div class="card">
+        <h2>Live Output Preview</h2>
+        <div id="copyArea" class="preview-box"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function formatServiceLine(title, isChecked, slideCount) {
+      const status = isChecked ? "Yes" : "No";
+      const slides = slideCount.trim();
+      const valueLine = slides ? `${status} (${slides} slides)` : status;
+      return `<p style="margin: 0 0 8px 0; font-family: Calibri, Arial, sans-serif; font-size: 11pt; color: #000000;"><strong>${title}</strong><br>${valueLine}</p>`;
+    }
+
+    function escapeHtml(text) {
+      return text
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;");
+    }
+
+    function updatePreview() {
+      const stdChecked = document.getElementById("chkStandard").checked;
+      const stdSlides = document.getElementById("slidesStandard").value;
+
+      const visChecked = document.getElementById("chkVisual").checked;
+      const visSlides = document.getElementById("slidesVisual").value;
+
+      const newChecked = document.getElementById("chkNewSlide").checked;
+      const newSlides = document.getElementById("slidesNewSlide").value;
+
+      const fileToWork = escapeHtml(document.getElementById("fileToWork").value.trim());
+      const supportingRaw = document.getElementById("supportingFile").value.trim();
+      const supportingFile = escapeHtml(supportingRaw || "NA");
+      const templateSize = escapeHtml(document.getElementById("templateSize").value.trim());
+      const outputType = escapeHtml(document.getElementById("outputType").value.trim());
+
+      const headerHtml =
+        formatServiceLine("Standard Formatting", stdChecked, stdSlides) +
+        formatServiceLine("Visual Enhancement", visChecked, visSlides) +
+        formatServiceLine("New Slide Creation", newChecked, newSlides);
+
+      const leftCellStyle =
+        "background-color: #DCE6F1; border: 1px solid #8EA9DB; padding: 8px 12px; font-weight: bold; width: 32%; text-align: left; vertical-align: top; color: #000000; font-family: Calibri, Arial, sans-serif; font-size: 11pt;";
+      const rightCellStyle =
+        "background-color: #FFFFFF; border: 1px solid #8EA9DB; padding: 8px 12px; width: 68%; text-align: left; vertical-align: top; color: #000000; font-family: Calibri, Arial, sans-serif; font-size: 11pt;";
+
+      const tableHtml = `
+        <table style="border-collapse: collapse; width: 100%; margin-top: 10px; font-family: Calibri, Arial, sans-serif; font-size: 11pt;">
+          <tr>
+            <td style="${leftCellStyle}">Instruction</td>
+            <td style="${rightCellStyle}">&nbsp;</td>
+          </tr>
+          <tr>
+            <td style="${leftCellStyle}">File to Work</td>
+            <td style="${rightCellStyle}">${fileToWork || "&nbsp;"}</td>
+          </tr>
+          <tr>
+            <td style="${leftCellStyle}">Supporting File</td>
+            <td style="${rightCellStyle}">${supportingFile}</td>
+          </tr>
+          <tr>
+            <td style="${leftCellStyle}">Template Size</td>
+            <td style="${rightCellStyle}">${templateSize || "&nbsp;"}</td>
+          </tr>
+          <tr>
+            <td style="${leftCellStyle}">Output Type</td>
+            <td style="${rightCellStyle}">${outputType || "&nbsp;"}</td>
+          </tr>
+        </table>
+      `;
+
+      document.getElementById("copyArea").innerHTML = headerHtml + tableHtml;
+    }
+
+    function setTemplateSize(val) {
+      document.getElementById("templateSize").value = val;
+      updatePreview();
+    }
+
+    function addOutputType(val) {
+      const input = document.getElementById("outputType");
+      const current = input.value.trim();
+      if (!current) {
+        input.value = val;
+      } else {
+        const items = current.split(",").map(s => s.trim()).filter(Boolean);
+        if (!items.includes(val)) {
+          items.push(val);
+          input.value = items.join(", ");
+        }
+      }
+      updatePreview();
+    }
+
+    async function copyOutput() {
+      const copyArea = document.getElementById("copyArea");
+      const htmlContent = copyArea.innerHTML;
+      const textContent = copyArea.innerText;
+
+      try {
+        const blobHtml = new Blob([htmlContent], { type: "text/html" });
+        const blobText = new Blob([textContent], { type: "text/plain" });
+        const clipboardItem = new ClipboardItem({
+          "text/html": blobHtml,
+          "text/plain": blobText
+        });
+        await navigator.clipboard.write([clipboardItem]);
+        showStatus("Copied! Now paste directly into your project.");
+      } catch (err) {
+        const range = document.createRange();
+        range.selectNodeContents(copyArea);
+        const sel = window.getSelection();
+        sel.removeAllRanges();
+        sel.addRange(range);
+        document.execCommand("copy");
+        sel.removeAllRanges();
+        showStatus("Copied! Now paste directly into your project.");
+      }
+    }
+
+    function showStatus(msg) {
+      const el = document.getElementById("statusMsg");
+      el.textContent = msg;
+      setTimeout(() => { el.textContent = ""; }, 3000);
+    }
+
+    function resetForm() {
+      document.getElementById("chkStandard").checked = false;
+      document.getElementById("slidesStandard").value = "";
+      document.getElementById("chkVisual").checked = false;
+      document.getElementById("slidesVisual").value = "";
+      document.getElementById("chkNewSlide").checked = false;
+      document.getElementById("slidesNewSlide").value = "";
+      document.getElementById("fileToWork").value = "";
+      document.getElementById("supportingFile").value = "";
+      document.getElementById("templateSize").value = "";
+      document.getElementById("outputType").value = "";
+      updatePreview();
+    }
+
+    updatePreview();
+  </script>
+</body>
+</html>
